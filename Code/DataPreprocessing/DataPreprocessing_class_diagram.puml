@@ -1,0 +1,80 @@
+@startuml DataPreprocessing_ClassDiagram
+
+title DataPreprocessing Module - Class Diagram (Simplified)
+
+class getData {
+}
+
+class reLabel {
+}
+
+class PreprocessData {
+}
+
+class inpaint {
+}
+
+' class OCTARegionSelector {
+' }
+
+' class OCTABatchProcessor {
+' }
+
+package tools {
+    class tools <<utility>> {
+    }
+}
+
+class get_have_label <<script>> {
+}
+
+class get_and_image <<script>> {
+}
+
+class get_preCC <<script>> {
+}
+
+' class get_PCV_list <<script>> {
+' }
+
+' class check_label <<script>> {
+' }
+
+' class delete_CC <<script>> {
+' }
+
+' class fill_hole <<script>> {
+' }
+
+' class newDataset_get_need_label <<script>> {
+' }
+
+' class newDataset_remove_Red_Green_lines <<script>> {
+' }
+
+' class newDataset_resize <<script>> {
+' }
+
+' class preprocessing_test <<script>> {
+' }
+
+class Datapreprocessing <<main>> {
+}
+
+Datapreprocessing ..> getData : uses
+Datapreprocessing ..> reLabel : uses
+Datapreprocessing ..> PreprocessData : uses
+Datapreprocessing ..> get_have_label : uses
+Datapreprocessing ..> get_and_image : uses
+Datapreprocessing ..> get_preCC : uses
+
+getData ..> inpaint : uses
+getData ..> tools : uses
+
+reLabel ..> tools : uses
+
+inpaint ..> tools : uses
+
+'OCTABatchProcessor ..> OCTARegionSelector : coordinates from
+
+@enduml

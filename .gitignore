@@ -1,0 +1,129 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+pix2pix/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Data files - 大型數據資料夾
+Data/
+data/
+dataset/
+datasets/
+
+# Model checkpoints and weights
+*.pth
+*.pt
+*.h5
+*.hdf5
+*.ckpt
+checkpoints/
+weights/
+models/
+
+# Results and outputs
+result/
+results/
+output/
+outputs/
+record/
+records/
+
+# Logs
+logs/
+*.log
+
+# MATLAB
+*.asv
+*.m~
+
+# Images and media (根據需求調整)
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.gif
+# 如果需要保留某些參考圖片，可以用 ! 來排除，例如：
+# !reference_images/*.png
+
+# CSV files (如果包含敏感資料)
+*.csv
+# 如果需要保留某些 CSV，可以排除：
+# !config/*.csv
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Excel files
+*.xlsx
+*.xls
+
+# Compressed files
+*.zip
+*.tar
+*.gz
+*.rar
+
+# YAML environment files (可能包含敏感資訊)
+# Environment/pix2pix.yaml
+
+# Specific project folders
+0420_SIFT_BF_30_choose/
+alignment_evaluation/
+scp_processing_visualization/
+0613_crop_OCTA/
+0312_select/
+0503_image_selector/
+0613_combined_image/
+combined_images/
+images/
+labeled_masks/
+need_label/
+PixelLabelData/

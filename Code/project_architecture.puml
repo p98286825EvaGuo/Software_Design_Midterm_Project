@@ -1,0 +1,52 @@
+@startuml OCTA_Project_Overall_Architecture
+!theme plain
+title Using GANs for Treatment Effect Prediction of PCV in OCTA Images - Simplified Architecture
+
+' 設定為水平排列 (從左到右)
+left to right direction
+
+skinparam componentStyle rectangle
+
+skinparam nodesep 50
+skinparam ranksep 40
+
+' 定義顏色
+skinparam component {
+    BackgroundColor<<processing>> LightGreen
+    BackgroundColor<<ml>> LightBlue
+    BackgroundColor<<tool>> LightGray
+}
+
+' ============================================
+' 核心架構 - 簡化版
+' ============================================
+
+' 資料輸入
+database "Raw Data" as RawData <<data>>
+
+' 主要處理流程
+package "Processing Pipeline" {
+    [Data Preprocessing] as Preprocess <<processing>>
+    [Image Alignment] as Alignment <<processing>>
+    [GAN Training] as GAN <<ml>>
+    [Evaluation] as Eval <<ml>>
+}
+
+' 輔助工具
+[GUI Selection Tools] as GUI <<tool>>
+
+' 輸出結果
+database "Results" as Results <<data>>
+
+' ============================================
+' 主要資料流
+' ============================================
+
+RawData --> Preprocess : "Raw OCTA\n& Labels"
+Preprocess --> GUI : "Processed\nDataset"
+GUI --> Alignment : "Selected\nImages"
+Alignment --> GAN : "Aligned\nImage Pairs"
+GAN --> Eval : "Trained\nModel"
+Eval --> Results : "Metrics &\nVisualizations"
+
+@enduml
