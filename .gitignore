@@ -111,6 +111,10 @@ desktop.ini
 *.gz
 *.rar
 
+# Executable files
+*.exe
+*.spec
+
 # YAML environment files (可能包含敏感資訊)
 # Environment/pix2pix.yaml
 
