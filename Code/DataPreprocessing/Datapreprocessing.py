@@ -4,20 +4,20 @@ from preprocessing import *
 from get_have_label import *
 from get_and_image import *
 from get_preCC import *
+from path_config import PathConfig
 
 if __name__ == "__main__":
-    exp_date = '20250602'
-    data_date = '20250602'
 
-    # 設定基本路徑和檔案名稱
-    disease = 'PCV'
-    PATH = "../../Data/"
-    FILE = disease + "_" + exp_date
-    PATH_BASE =  PATH + "/" + disease + "_"+ exp_date # 基本資料夾路徑 (被創建的，根據疾病和實驗日期命名)
-    PATH_LABEL = PATH + "/" + "20250504_all_labeled" # 目前最新標註檔案
-    PATH_IMAGE = PATH + "/" + "OCTA"
-    KEEP_LIST_PATH = PATH + "/" + "20250602_keep_list.xlsx"
-    tools.makefolder(PATH_BASE)
+    # 使用 PathConfig 類別設定所有路徑
+    config = PathConfig(exp_date='20250602', data_date='20250602')
+    config.create_base_folder()
+    
+    # 取得路徑變數
+    PATH_BASE = config.PATH_BASE
+    PATH_LABEL = config.PATH_LABEL
+    PATH_IMAGE = config.PATH_IMAGE
+    KEEP_LIST_PATH = config.KEEP_LIST_PATH
+    FILE = config.FILE
     
     # getData 物件
     data = getData(PATH_BASE, PATH_IMAGE, PATH_LABEL, "label")
