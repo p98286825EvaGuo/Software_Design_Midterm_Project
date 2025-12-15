@@ -20,7 +20,7 @@ if __name__ == "__main__":
     FILE = config.FILE
     
     # getData 物件
-    data = getData(PATH_BASE, PATH_IMAGE, PATH_LABEL, "label")
+    data = getData(config, "label")
     # 載入需要保留的 patientID 列表
     data.load_keep_list(KEEP_LIST_PATH)
     # 篩選後的標籤資料

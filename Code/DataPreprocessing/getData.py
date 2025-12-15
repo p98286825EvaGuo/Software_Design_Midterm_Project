@@ -8,13 +8,20 @@ from inpaint import inpaint
 import json
 import matplotlib.pyplot as plt
 import datetime
+from path_config import PathConfig
 
 import tools.tools as tools
 class getData():
-    def __init__(self, path, image_path, label_path, label_title, all_layers = ["1_OCT", "2_OCT", "3_OCT", "4_OCT", "1", "2", "3", "4"], layers = {"4":"CC"}):
-        self.path = path
-        self.label_path = label_path
-        self.image_path = image_path
+    def __init__(
+            self, 
+            path_config: PathConfig, 
+            label_title, 
+            all_layers = ["1_OCT", "2_OCT", "3_OCT", "4_OCT", "1", "2", "3", "4"], 
+            layers = {"4":"CC"}):
+        self.path_config = path_config
+        self.path = path_config.PATH_BASE
+        self.label_path = path_config.PATH_LABEL
+        self.image_path = path_config.PATH_IMAGE
         self.layers = layers
         self.all_layers = all_layers
         self.label_title = label_title
@@ -232,20 +239,20 @@ class getData():
 if __name__ == '__main__':
     # 20240525 toinpaint = False clean = False
     # 20240524 toinpaint = True clean = True
-    date = '20250602'
-    disease = 'PCV'
-    PATH = "../../Data/"
-    PATH_BASE =  PATH + "/" + disease + "_"+ date
-    PATH_LABEL = PATH + "/" + "20250504_all_labeled"
-    PATH_IMAGE = PATH + "/" + "OCTA"
-    KEEP_LIST_PATH = PATH + "/" + "20250602_keep_list.xlsx"
     
-    tools.makefolder(PATH_BASE)
+    # 使用 PathConfig 管理所有路徑
+    exp_date = '20250602'
+    data_date = '20250602'
+    path_config = PathConfig(exp_date=exp_date, data_date=data_date)
     
-    data = getData(PATH_BASE, PATH_IMAGE, PATH_LABEL, "label")
+    # 創建基礎資料夾
+    path_config.create_base_folder()
+    
+    # 創建 getData 實例
+    data = getData(path_config, "label")
     
     # 載入需要保留的patientID列表
-    data.load_keep_list(KEEP_LIST_PATH)
+    data.load_keep_list(path_config.KEEP_LIST_PATH)
     
     # 篩選後的標籤資料
     data.labelDict("label")
@@ -255,6 +262,6 @@ if __name__ == '__main__':
     data.writeLabelJson('./record/filtered_label_dict.json')
     
     # 處理資料
-    data.getData(disease, PATH_BASE, 'disease', toinpaint=True, copy_image=True, copy_label=True, erase=True, clean=False)
+    data.getData(disease, path_config.PATH_BASE, 'disease', toinpaint=True, copy_image=True, copy_label=True, erase=True, clean=False)
     
-    print(f"已完成處理，只保留了{KEEP_LIST_PATH}中列出的patientID影像")
+    print(f"已完成處理，只保留了{path_config.KEEP_LIST_PATH}中列出的patientID影像")
