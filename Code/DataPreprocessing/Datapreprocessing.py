@@ -1,4 +1,5 @@
-from getData import *
+from label_manager import LabelManager
+from image_data_extractor import ImageDataExtractor
 from relabels import *
 from preprocessing import *
 from get_have_label import *
@@ -19,17 +20,23 @@ if __name__ == "__main__":
     KEEP_LIST_PATH = config.KEEP_LIST_PATH
     FILE = config.FILE
     
-    # getData 物件
-    data = getData(config, "label")
+    # 使用重構後的類別
+    # LabelManager 負責標籤管理
+    label_manager = LabelManager(config, "label")
     # 載入需要保留的 patientID 列表
-    data.load_keep_list(KEEP_LIST_PATH)
+    label_manager.load_keep_list(KEEP_LIST_PATH)
     # 篩選後的標籤資料
-    data.labelDict("label")
-    disease = data.getLabelDict()
+    label_manager.labelDict("label")
+    disease = label_manager.getLabelDict()
     # 寫入篩選後的標籤資料
-    data.writeLabelJson('./record/filtered_label_dict.json')
-    # 處理資料
-    data.getData(disease, PATH_BASE, 'disease', toinpaint=True, copy_image=True, copy_label=True, erase=True, clean=False)
+    label_manager.writeLabelJson('./record/filtered_label_dict.json')
+    
+    # ImageDataExtractor 負責影像資料提取
+    image_extractor = ImageDataExtractor(config, "label")
+    image_extractor.getData(
+        disease, PATH_BASE, 'disease', 
+        toinpaint=True, copy_image=True, copy_label=True, erase=True, clean=False, 
+        keep_list=label_manager.keep_list)
     print(f"已完成處理，只保留了 {KEEP_LIST_PATH} 中列出的 patientID 影像")
 
     # relabels 物件
