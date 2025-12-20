@@ -1,6 +1,6 @@
 from label_manager import LabelManager
 from image_data_extractor import ImageDataExtractor
-from relabels import *
+from label_refiner import LabelRefiner
 from preprocessing import *
 from get_have_label import *
 from get_and_image import *
@@ -39,12 +39,12 @@ if __name__ == "__main__":
         keep_list=label_manager.keep_list)
     print(f"已完成處理，只保留了 {KEEP_LIST_PATH} 中列出的 patientID 影像")
 
-    # relabels 物件
-    label = reLabel(PATH_BASE)
+    # 使用重構後的 LabelRefiner
+    refiner = LabelRefiner(PATH_BASE)
     
     # 使用指定的輸出路徑
     min_area = 0
-    label.relabel(FILE + f'_connectedComponent_{min_area}', mathod='connectedComponent', min_area= min_area)
+    refiner.refine_labels(FILE + f'_connectedComponent_{min_area}', method='connectedComponent', min_area=min_area)
 
     # preprocessing 物件
     preprocess = PreprocessData(PATH_BASE)

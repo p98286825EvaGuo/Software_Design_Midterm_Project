@@ -1,0 +1,67 @@
+@startuml Refactoring Comparison
+
+' 設定樣式
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName Arial
+
+package "重構前 (Before)" #FFCCCC {
+    class reLabel {
+        -path: str
+        -layers: dict
+        
+        +relabel(output_name, mathod, min_area)
+        +otsuthreshold(image, label_image)
+    }
+    
+    note bottom of reLabel
+      所有演算法邏輯都在
+      relabel() 方法中
+      使用 if-else 條件分支
+    end note
+}
+
+package "重構後 (After)" #CCFFCC {
+    abstract class RefinementStrategy {
+        {abstract} +refine()
+        {abstract} +get_output_subdirectories()
+    }
+    
+    class ThresholdRefinementStrategy {
+        +refine()
+    }
+    
+    class ConnectedComponentRefinementStrategy {
+        +refine()
+    }
+    
+    class StrategyFactory {
+        +{static} create_strategy()
+    }
+    
+    class LabelRefiner {
+        +refine_labels()
+    }
+    
+    RefinementStrategy <|-- ThresholdRefinementStrategy
+    RefinementStrategy <|-- ConnectedComponentRefinementStrategy
+    StrategyFactory ..> RefinementStrategy
+    LabelRefiner --> RefinementStrategy
+}
+
+' 改進說明
+note as Improvements
+  **重構改進**
+  
+  ✅ 應用策略模式 + 工廠模式
+  ✅ 消除長方法
+  ✅ 移除條件分支
+  ✅ 易於擴展新演算法
+  ✅ 提高可測試性
+  ✅ 符合開放封閉原則 (OCP)
+end note
+
+reLabel --> Improvements
+Improvements --> LabelRefiner
+
+@enduml

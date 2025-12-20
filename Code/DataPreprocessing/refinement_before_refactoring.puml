@@ -1,0 +1,58 @@
+@startuml Refinement Before Refactoring
+
+' 設定樣式
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName Arial
+
+' 原始類別 - 所有邏輯都在一個類別中
+class reLabel {
+    -path: str
+    -layers: dict
+    
+    +__init__(path, layers)
+    +relabel(output_name, mathod, min_area)
+    +otsuthreshold(image, label_image)
+}
+
+' 註解說明問題
+note right of reLabel
+  **Code Smells**
+  
+  1. Operation Class
+     類別名稱不明確
+  
+  2. Long Method
+     relabel() 方法過長 (60+ 行)
+  
+  3. 條件分支
+     if mathod == 'threshold':
+         ...
+     if mathod == 'connectedComponent':
+         ...
+  
+  4. 魔術數字
+     (304, 304), (3, 3), (8, 8)
+  
+  5. 拼寫錯誤
+     mathod, intput_dir
+end note
+
+' 流程說明
+note left of reLabel
+  **處理流程**
+  
+  relabel() 包含所有邏輯:
+  • 設定輸出目錄
+  • 讀取影像
+  • 根據 method 參數選擇處理方式
+  • 直接在方法內實作演算法
+  • 儲存結果
+  
+  **缺點**:
+  • 難以擴展新方法
+  • 難以測試單一演算法
+  • 違反單一職責原則
+end note
+
+@enduml

@@ -1,0 +1,82 @@
+@startuml Refinement Strategy Design Pattern
+
+' 設定樣式
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName Arial
+
+' 抽象策略類
+abstract class RefinementStrategy {
+    {abstract} +refine(image, label, **kwargs): dict
+    {abstract} +get_output_subdirectories(): list
+}
+
+' 具體策略類 - 閾值法
+class ThresholdRefinementStrategy {
+    +refine(image, label, **kwargs): dict
+    +get_output_subdirectories(): list
+}
+
+' 具體策略類 - 連通域分析法
+class ConnectedComponentRefinementStrategy {
+    +refine(image, label, **kwargs): dict
+    +get_output_subdirectories(): list
+}
+
+' 策略工廠類
+class StrategyFactory {
+    +{static} create_strategy(method: str): RefinementStrategy
+    +{static} get_available_methods(): list
+}
+
+' 客戶端類 (使用策略的類)
+class LabelRefiner {
+    -base_path: Path
+    -layers: dict
+    
+    +refine_labels(output_name, method, min_area)
+}
+
+' 繼承關係 (Strategy Pattern)
+RefinementStrategy <|-- ThresholdRefinementStrategy
+RefinementStrategy <|-- ConnectedComponentRefinementStrategy
+
+' 工廠創建關係 (Factory Pattern)
+StrategyFactory ..> RefinementStrategy : <<creates>>
+StrategyFactory ..> ThresholdRefinementStrategy : <<creates>>
+StrategyFactory ..> ConnectedComponentRefinementStrategy : <<creates>>
+
+' 使用關係
+LabelRefiner --> RefinementStrategy : uses
+LabelRefiner ..> StrategyFactory : calls
+
+' 註解說明設計模式
+note right of RefinementStrategy
+  **Strategy Pattern**
+  定義一系列演算法，把它們
+  封裝起來，並使它們可互換
+end note
+
+note bottom of StrategyFactory
+  **Factory Pattern**
+  提供創建策略物件的
+  統一介面
+end note
+
+note left of LabelRefiner
+  **Context (客戶端)**
+  使用 Factory 創建策略
+  並通過策略介面調用演算法
+end note
+
+' 圖例
+legend right
+  |<#LightBlue> 設計模式 |
+  | Strategy Pattern + Factory Pattern |
+  | |
+  |<#LightGreen> 策略方法 |
+  | • threshold: Otsu 閾值法 |
+  | • connectedComponent: 連通域分析 |
+endlegend
+
+@enduml
