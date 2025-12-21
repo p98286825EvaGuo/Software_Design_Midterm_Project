@@ -1,0 +1,171 @@
+@startuml DataPreprocessing_Refactored_ClassDiagram
+
+title DataPreprocessing Module - Refactored Class Diagram (Simplified)
+
+left to right direction
+
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor<<main>> LightBlue
+    BackgroundColor<<script>> LightYellow
+    BackgroundColor<<config>> LightGreen
+    BackgroundColor<<utility>> LightGray
+}
+
+' Configuration Class
+class PathConfig <<config>> {
+    + PATH_BASE: str
+    + PATH_LABEL: str
+    + PATH_IMAGE: str
+    + KEEP_LIST_PATH: str
+    --
+    + create_base_folder(): void
+}
+
+' Core Processing Classes
+class LabelManager {
+    + load_keep_list(path): void
+    + labelDict(label_type): void
+    + getLabelDict(): dict
+    + writeLabelJson(output_path): void
+}
+
+class ImageDataExtractor {
+    + getData(disease_dict, path_base, ...): void
+}
+
+' Label Refinement Components (Strategy Pattern + Factory Pattern)
+abstract class RefinementStrategy {
+    {abstract} +refine(image, label, **kwargs): dict
+    {abstract} +get_output_subdirectories(): list
+}
+
+class ThresholdRefinementStrategy {
+    +refine(image, label, **kwargs): dict
+    +get_output_subdirectories(): list
+}
+
+class ConnectedComponentRefinementStrategy {
+    +refine(image, label, **kwargs): dict
+    +get_output_subdirectories(): list
+}
+
+class StrategyFactory <<utility>> {
+    +{static} create_strategy(method: str): RefinementStrategy
+    +{static} get_available_methods(): list
+}
+
+class LabelRefiner {
+    -base_path: Path
+    -layers: dict
+    --
+    + refine_labels(output_name, method, min_area): void
+}
+
+class EnhancementPipeline {
+    + apply_filters_and_enhancements(input_path, output_name, ...): void
+    + filter_preprocess(input_path, output_name, ...): void
+    + clahe_preprocess(input_path, output_name, ...): void
+}
+
+' Utility Functions
+package "Helper Functions" {
+    class inpaint <<utility>> {
+        + inpaint_image(): ndarray
+    }
+    
+    class tools <<utility>> {
+        + make_output_path(path, output_name, layer_name): tuple
+        + get_label_path(input_path, layer_name): str
+    }
+}
+
+' Script Functions
+class get_have_label <<script>> {
+    + get_have_label_dataset(source_dir, target_dir, excel_path): void
+    + filter_by_keep_list(): void
+}
+
+class get_and_image <<script>> {
+    + threshold_process_images(data_path, threshold, min_area): void
+    + create_and_images(): void
+}
+
+class get_preCC <<script>> {
+    + move_leaf_folders_only(excel_path, exp_date): void
+    + move_clinic_0_images(excel_path, source_dir, target_dir): void
+}
+
+' Main Orchestrator
+class Datapreprocessing <<main>> {
+    + main(): void
+}
+
+' Relationships
+Datapreprocessing ..> PathConfig : creates
+Datapreprocessing ..> LabelManager : uses
+Datapreprocessing ..> ImageDataExtractor : uses
+Datapreprocessing ..> LabelRefiner : uses
+Datapreprocessing ..> EnhancementPipeline : uses
+Datapreprocessing ..> get_have_label : uses
+Datapreprocessing ..> get_and_image : uses
+Datapreprocessing ..> get_preCC : uses
+
+LabelManager --> PathConfig : uses
+ImageDataExtractor --> PathConfig : uses
+ImageDataExtractor ..> inpaint : uses
+ImageDataExtractor ..> tools : uses
+
+' LabelRefiner relationships (Strategy Pattern + Factory Pattern)
+RefinementStrategy <|-- ThresholdRefinementStrategy
+RefinementStrategy <|-- ConnectedComponentRefinementStrategy
+StrategyFactory ..> RefinementStrategy : <<creates>>
+StrategyFactory ..> ThresholdRefinementStrategy : <<creates>>
+StrategyFactory ..> ConnectedComponentRefinementStrategy : <<creates>>
+LabelRefiner --> RefinementStrategy : uses
+LabelRefiner ..> StrategyFactory : calls
+LabelRefiner ..> tools : uses
+
+EnhancementPipeline ..> tools : uses
+
+' Notes
+note top of PathConfig
+    Centralized configuration
+    for all data paths
+end note
+
+' note right of RefinementStrategy
+'     **Strategy Pattern**
+'     定義一系列演算法，把它們
+'     封裝起來，並使它們可互換
+    
+'     策略方法:
+'     • threshold: Otsu 閾值法
+'     • connectedComponent: 連通域分析
+' end note
+
+' note bottom of StrategyFactory
+'     **Factory Pattern**
+'     提供創建策略物件的統一介面
+' end note
+
+' note right of EnhancementPipeline
+'     Renamed from PreprocessData
+'     Applies multiple enhancement steps:
+'     - fastNlMeansDenoising
+'     - bilateralFilter
+'     - Unsharp
+'     - CLAHE
+' end note
+
+note left of Datapreprocessing
+    Main pipeline orchestrator
+    Coordinates all preprocessing steps:
+    1. Label Management
+    2. Image Extraction
+    3. Label Refinement
+    4. Image Enhancement
+    5. Dataset Filtering
+end note
+
+@enduml

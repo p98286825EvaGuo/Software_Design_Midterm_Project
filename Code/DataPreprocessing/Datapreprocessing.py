@@ -46,9 +46,9 @@ if __name__ == "__main__":
     min_area = 0
     refiner.refine_labels(FILE + f'_connectedComponent_{min_area}', method='connectedComponent', min_area=min_area)
 
-    # preprocessing 物件
-    preprocess = PreprocessData(PATH_BASE)
-    preprocess.preprocess(FILE +'_connectedComponent_0' ,FILE + '_connectedComponent_bil31010_clah0712_0',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    # 雙邊濾波和 CLAHE
+    preprocess = EnhancementPipeline(PATH_BASE)
+    preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent_0' ,FILE + '_connectedComponent_bil31010_clah0712_0',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
 
     # get_have_label 物件 
     source_dir = f'../../Data/PCV_{exp_date}/PCV_{exp_date}_connectedComponent_bil31010_clah0712_0_CC'

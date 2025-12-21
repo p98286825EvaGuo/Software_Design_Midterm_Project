@@ -19,7 +19,7 @@ from skimage.filters import unsharp_mask
 
 """ 做雙邊濾波和 CLAHE """
 
-class PreprocessData():
+class EnhancementPipeline():
     def __init__(self,path,layers = {"4":"CC"}):
         self.path = path
         self.layers = layers
@@ -151,7 +151,7 @@ class PreprocessData():
         return best_psnr_parameter
 
 
-    def preprocess(self,input_path,output_name,parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},fastNlMeansDenoising=True ,cut = True,bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/'):
+    def apply_filters_and_enhancements(self,input_path,output_name,parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},fastNlMeansDenoising=True ,cut = True,bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/'):
         # 參數說明:
         # input_path: 輸入資料路徑
         # output_name: 輸出資料夾名稱
@@ -449,12 +449,12 @@ if __name__ == "__main__":
     # \Data\PCV_0819\trainset\otsu_CC\train\images
     # preprocess.filter_preprocess(FILE + '_otsu',FILE + '_otsu_bil')
     # preprocess.clahe_preprocess(FILE + '_otsu_bil',FILE + '_otsu_bil_clahe')
-    # preprocess.preprocess('' ,FILE + '_bil510_clahe7',parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/')
-    # preprocess(self,input_path,output_name,parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},fastNlMeansDenoising=True ,cut = True,bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/'):
-    # preprocess.preprocess(FILE +'_connectedComponent' ,FILE + '_connectedComponent_bil31010_clah0712',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    # preprocess.apply_filters_and_enhancements('' ,FILE + '_bil510_clahe7',parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/')
+    # apply_filters_and_enhancements(self,input_path,output_name,parm = { "3": [5,10,10,0.7,3],"4":[5,10,10,0.7,12]},fastNlMeansDenoising=True ,cut = True,bilateralFilter =True ,Unsharp = True,clahe =True,   save_img =True,new_parameter = False,path = './record/'):
+    # preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent' ,FILE + '_connectedComponent_bil31010_clah0712',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
     
-    preprocess.preprocess(FILE +'_connectedComponent_0' ,FILE + '_connectedComponent_bil31010_clah0712_0',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
-    # preprocess.preprocess(FILE +'_connectedComponent_50' ,FILE + '_connectedComponent_bil31010_clah0712_50',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
-    # preprocess.preprocess(FILE +'_connectedComponent_30' ,FILE + '_connectedComponent_bil31010_clah0712_30',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
-    # preprocess.preprocess(FILE +'_connectedComponent_20' ,FILE + '_connectedComponent_bil31010_clah0712_20',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent_0' ,FILE + '_connectedComponent_bil31010_clah0712_0',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    # preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent_50' ,FILE + '_connectedComponent_bil31010_clah0712_50',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    # preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent_30' ,FILE + '_connectedComponent_bil31010_clah0712_30',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
+    # preprocess.apply_filters_and_enhancements(FILE +'_connectedComponent_20' ,FILE + '_connectedComponent_bil31010_clah0712_20',parm = {"4":[3,10,10,0.7,12]},fastNlMeansDenoising=False,cut = False,bilateralFilter =True ,Unsharp = False,clahe =True, save_img =True,new_parameter = False,path = './record/')
     
